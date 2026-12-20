@@ -29,14 +29,25 @@ Full contract for agents: `https://aviaseek.com/llms-full.txt`, `https://aviasee
 
 ## Quick start
 
-Add the server to your MCP client settings (Cline, Claude Desktop, Cursor, VS Code and other
-clients that support remote Streamable HTTP servers):
+Cline (MCP Servers -> Configure MCP Servers):
 
 ```json
 {
   "mcpServers": {
     "aviaseek": {
-      "type": "streamable-http",
+      "type": "streamableHttp",
+      "url": "https://aviaseek.com/mcp"
+    }
+  }
+}
+```
+
+Claude Desktop, Cursor, VS Code and other MCP clients:
+
+```json
+{
+  "mcpServers": {
+    "aviaseek": {
       "url": "https://aviaseek.com/mcp"
     }
   }
@@ -44,6 +55,7 @@ clients that support remote Streamable HTTP servers):
 ```
 
 For Russian-language users use `"url": "https://aviaseek.ru/mcp"`.
+Clients that only launch local stdio servers can proxy the endpoint with `npx -y mcp-remote https://aviaseek.com/mcp`.
 
 Step-by-step instructions for AI agents: [llms-install.md](llms-install.md).
 
