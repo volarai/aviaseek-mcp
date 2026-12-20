@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.volarai/aviaseek-mcp",
+  "title": "AviaSeek - flight search",
+  "description": "AviaSeek flight metasearch MCP: search flights, hot deals and cheapest dates by IATA codes.",
+  "websiteUrl": "https://aviaseek.com/ai-integrations",
+  "icons": [
+    {
+      "src": "https://aviaseek.com/brand/mcp-icon-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"],
+      "theme": "light"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/volarai/aviaseek-mcp",
+    "source": "github"
+  },
+  "version": "1.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aviaseek.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://aviaseek.ru/mcp"
+    }
+  ]
+}
