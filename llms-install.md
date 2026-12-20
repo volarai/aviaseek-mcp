@@ -14,15 +14,28 @@ Full contract for agents: `https://aviaseek.com/llms-full.txt`, `https://aviasee
 
 ## One-click setup (MCP clients)
 
-### Cline / Claude Desktop / Cursor / VS Code (remote HTTP server)
+### Cline
 
-Add to the MCP settings of your client:
+Cline's transport type for remote servers is `streamableHttp` (camelCase). In Cline open
+MCP Servers -> Configure MCP Servers and add:
 
 ```json
 {
   "mcpServers": {
     "aviaseek": {
-      "type": "streamable-http",
+      "type": "streamableHttp",
+      "url": "https://aviaseek.com/mcp"
+    }
+  }
+}
+```
+
+### Claude Desktop / Cursor / VS Code and other MCP clients
+
+```json
+{
+  "mcpServers": {
+    "aviaseek": {
       "url": "https://aviaseek.com/mcp"
     }
   }
@@ -31,8 +44,8 @@ Add to the MCP settings of your client:
 
 For Russian-language users use `"url": "https://aviaseek.ru/mcp"`.
 
-CLI clients that support remote MCP servers accept the same URL directly, e.g.
-`npx mcp-remote https://aviaseek.com/mcp` or the client's own `--transport http` flag.
+Clients that only launch local stdio servers can proxy the remote endpoint:
+`"command": "npx", "args": ["-y", "mcp-remote", "https://aviaseek.com/mcp"]`.
 
 ## Tools
 
