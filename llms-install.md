@@ -2,6 +2,10 @@
 
 AviaSeek is a flight metasearch MCP server (JSON-RPC 2.0, Streamable HTTP). No API key or OAuth is required.
 
+Supported MCP protocol versions on the same endpoint: `2026-07-28` (modern: `server/discover`, per-request
+`_meta` and standard headers `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name`) and legacy `2025-11-25`
+and earlier (`initialize` handshake).
+
 ## Remote endpoints
 
 | Market / language | URL |
