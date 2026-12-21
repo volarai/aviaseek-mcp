@@ -3,6 +3,10 @@
 Remote MCP server (JSON-RPC 2.0, Streamable HTTP) for flight search: find flights by IATA codes,
 hot deals and the cheapest dates for a date range. No API key and no OAuth required.
 
+Supported MCP protocol versions on the same endpoint: `2026-07-28` (modern: `server/discover`,
+per-request `_meta` and standard headers `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name`) and
+legacy `2025-11-25` and earlier (`initialize` handshake).
+
 ![AviaSeek MCP](mcp-icon-400.png)
 
 Official MCP Registry name: `io.github.volarai/aviaseek-mcp`.
