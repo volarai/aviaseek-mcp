@@ -58,15 +58,18 @@ Clients that only launch local stdio servers can proxy the remote endpoint:
 - `getHotDeals` - hot deals from a city with a discount vs the historical baseline; filter by
   `depart_from`/`depart_to`, optional `live_booking` for one fresh booking link.
 - `getCheapestDates` - cheapest offers for a date range (up to 62 days), one-way or round-trip.
+- `getDirections` - directions from a city (lowest cached price, direct-flight flag, nearest date, route-page link).
+
+Resources: `aviaseek://cities` (city catalog) and `aviaseek://directions/{origin}` (directions from a city).
 
 ## Verify the setup
 
-1. Call `tools/list` - three tools must be present: `searchFlights`, `getHotDeals`, `getCheapestDates`.
+1. Call `tools/list` - four tools must be present: `searchFlights`, `getHotDeals`, `getCheapestDates`, `getDirections`; `resources/list` lists `aviaseek://cities`.
 2. Call `searchFlights` with `{"origin":"MOW","destination":"LED","departure_date":"<tomorrow YYYY-MM-DD>"}`.
 3. Show the user 3-5 options with price and the clickable booking link from `display_markdown`.
 
 ## Notes
 
 - Prices and `max_price` use the currency of the request (`currency` argument or the locale default).
-- `booking_url` links are time-limited (~15 minutes): open them immediately.
+- `booking_url` links are time-limited (~15 minutes): show them right away. Never open or fetch them yourself - each request is a partner click-out and the link works only in the user's browser.
 - Russian (`language: "ru"`) is served only by the `.ru` endpoint; on `.com` use one of the 8 international locales.
