@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.volarai/aviaseek-mcp",
   "title": "AviaSeek - flight search",
-  "description": "AviaSeek flight metasearch MCP: search flights, hot deals, cheapest dates and directions from a city by IATA codes.",
+  "description": "AviaSeek flight metasearch MCP: flights, hot deals, cheapest dates, directions by IATA.",
   "websiteUrl": "https://aviaseek.com/ai-integrations",
   "icons": [
     {
